@@ -1,0 +1,22 @@
+import { test, expect } from "@playwright/test";
+import { LoginPage } from "../pages/LoginPage";
+
+let loginPage: LoginPage;
+test.beforeEach(async ({ page }) => {
+  loginPage = new LoginPage(page);
+  await loginPage.acessarPagina();
+});
+
+test.describe("Testes de Login", () => {
+  test("Logar com sucesso", async ({ page }) => {
+    await loginPage.loginDefaultUser();
+    await expect(page).toHaveURL(/\/inventory.html/);
+  });
+
+  test("Usuario bloqueado", async ({ page }) => {
+    const erroElemento = await loginPage.loginBlockedUser();
+    await expect(erroElemento).toHaveText(
+      "Epic sadface: Sorry, this user has been locked out.",
+    );
+  });
+});
