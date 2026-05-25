@@ -33,4 +33,9 @@ export class LoginPage {
     await this.loginButton.click();
     return this.page.locator('[data-test="error"]');
   }
+
+  async blankUser() {
+    await this.loginButton.click()
+    return this.page.locator('[data-test="error"]');
+  }
 }

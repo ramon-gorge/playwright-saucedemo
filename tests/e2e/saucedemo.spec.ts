@@ -19,4 +19,9 @@ test.describe("Testes de Login", () => {
       "Epic sadface: Sorry, this user has been locked out.",
     );
   });
+
+  test("Usuario em branco", async ({page}) => {
+    const usuarioFaltando = await loginPage.blankUser();
+    await expect(usuarioFaltando).toHaveText('Epic sadface: Username is required')
+  });
 });
