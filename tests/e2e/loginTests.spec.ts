@@ -20,8 +20,17 @@ test.describe("Testes de Login", () => {
     );
   });
 
-  test("Usuario em branco", async ({page}) => {
+  test("Usuario em branco", async ({ page }) => {
     const usuarioFaltando = await loginPage.blankUser();
-    await expect(usuarioFaltando).toHaveText('Epic sadface: Username is required')
+    await expect(usuarioFaltando).toHaveText(
+      "Epic sadface: Username is required",
+    );
+  });
+
+  test("Usuario inválido", async ({ page }) => {
+    const usuarioInvalido = await loginPage.loginInvalidUser();
+    await expect(usuarioInvalido).toHaveText(
+      "Epic sadface: Username and password do not match any user in this service",
+    );
   });
 });

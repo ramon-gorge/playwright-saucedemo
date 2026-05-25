@@ -35,7 +35,14 @@ export class LoginPage {
   }
 
   async blankUser() {
-    await this.loginButton.click()
+    await this.loginButton.click();
     return this.page.locator('[data-test="error"]');
   }
+
+  async loginInvalidUser() {
+    await this.usernameInput.fill('teste');
+    await this.passwordInput.fill('teste123456');
+    await this.loginButton.click();
+    return this.page.locator('[data-test="error"]')
+  };
 }
