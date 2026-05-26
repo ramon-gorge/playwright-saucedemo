@@ -10,6 +10,7 @@ test.beforeEach(async ({ page }) => {
   await loginPage.acessarPagina();
   await loginPage.loginDefaultUser();
   await expect(page).toHaveURL(/\/inventory.html/);
+  await page.waitForLoadState('networkidle');
 });
 
 test.describe("Testes Pagina de Produtos", () => {
@@ -25,5 +26,18 @@ test.describe("Testes Pagina de Produtos", () => {
     //valida o preco do primeiro produto
     const primeirPreco = await productPage.firstPrice();
     await expect(primeirPreco).toHaveText("$29.99");
+  });
+
+  test("Filtrar por preço (Maior para o Menor)", async ({page}) => {
+    await productPage.filterProducts();
+    const filteredProduct = await productPage.firstProduct();
+    await expect(filteredProduct).toHaveText('Sauce Labs Fleece Jacket')
+    const filteredPrice = await productPage.firstPrice();
+    await expect(filteredPrice).toHaveText('$49.99')
+  })
+
+  test("Abrir menu lateral", async ({page}) =>{
+    const sideMenu =await productPage.openSideMenu();
+    await expect(sideMenu).toHaveText('All Items');
   });
 });
