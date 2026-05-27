@@ -1,7 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { LoginPage } from "../pages/LoginPage";
-import { ProductPage } from "../pages/ProductPage";
-import { CartPage } from "../pages/CartPage";
+import { LoginPage, ProductPage, CartPage } from "../pages";
 
 let loginPage: LoginPage;
 let productPage: ProductPage;
@@ -17,7 +15,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test.describe("Testes do carrinho de compra", () => {
-  test("Adcionar produtos no carrinho", async ({ page }) => {
+  test("Adcionar produtos no carrinho", async () => {
     const addProd = await cartPage.addProduct();
     await expect(addProd).toHaveText("3");
     //valida que o botão do primeiro item mudou para remove
@@ -31,7 +29,7 @@ test.describe("Testes do carrinho de compra", () => {
     await expect(removeThird).toBeVisible();
   });
 
-  test("Ir para pagina de checkout", async ({ page }) => {
+  test("Ir para pagina de checkout", async () => {
     await cartPage.addProduct();
     const checkout = await cartPage.checkoutPage();
     await expect(checkout).toHaveText("Your Cart");
@@ -52,14 +50,14 @@ test.describe("Testes do carrinho de compra", () => {
     await expect(chkBtn).toBeVisible();
   });
 
-  test("Remover primeiro item do carrinho", async ({page}) => {
+  test("Remover primeiro item do carrinho", async () => {
     await cartPage.addProduct();
     await cartPage.checkoutPage();
     const removeItem = await cartPage.removeItem();
     await expect(removeItem).toHaveText('2')
   });
 
-  test("Clicar em continuar comprando e add novo item", async ({page}) => {
+  test("Clicar em continuar comprando e add novo item", async () => {
     await cartPage.addProduct();
     await cartPage.checkoutPage();
     const addNew = await cartPage.keepBuyning();

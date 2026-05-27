@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { LoginPage } from "../pages/LoginPage";
+import { LoginPage } from "../pages";
 
 let loginPage: LoginPage;
 test.beforeEach(async ({ page }) => {
@@ -13,21 +13,21 @@ test.describe("Testes de Login", () => {
     await expect(page).toHaveURL(/\/inventory.html/);
   });
 
-  test("Usuario bloqueado", async ({ page }) => {
+  test("Usuario bloqueado", async () => {
     const erroElemento = await loginPage.loginBlockedUser();
     await expect(erroElemento).toHaveText(
       "Epic sadface: Sorry, this user has been locked out.",
     );
   });
 
-  test("Usuario em branco", async ({ page }) => {
+  test("Usuario em branco", async () => {
     const usuarioFaltando = await loginPage.blankUser();
     await expect(usuarioFaltando).toHaveText(
       "Epic sadface: Username is required",
     );
   });
 
-  test("Usuario inválido", async ({ page }) => {
+  test("Usuario inválido", async () => {
     const usuarioInvalido = await loginPage.loginInvalidUser();
     await expect(usuarioInvalido).toHaveText(
       "Epic sadface: Username and password do not match any user in this service",

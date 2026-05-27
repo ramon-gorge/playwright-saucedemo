@@ -71,6 +71,11 @@ export class CartPage {
   async checkoutButton() {
     return this.checkoutBtn;
   }
+
+  async clickCheckout() {
+    await this.cartIcon.click();
+    await this.checkoutBtn.click();
+  }
   //
   async removeItem() {
     await this.removeFirstItem.click();
@@ -85,5 +90,9 @@ export class CartPage {
   }
   async addnewProd() {
     return this.removeFourthItem;
+  }
+
+  async countBadge() {
+    return this.iconBadge;
   }
 }
