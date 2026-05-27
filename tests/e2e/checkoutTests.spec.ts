@@ -16,12 +16,9 @@ test.beforeEach(async ({ page }) => {
 
 test.describe("Testes da Pagina de Checkout", () => {
   test("Validar campos em branco", async () => {
-    //assertion no titulo da pagina
-    const title = await checkoutPage.pageTitle();
-    await expect(title).toHaveText("Checkout: Your Information");
-    //deixa campos em branco e clica em continue
-    const blank = await checkoutPage.allFieldsBlank();
-    await expect(blank).toHaveText("Error: First Name is required");
+    await expect(checkoutPage.overviewTitle).toHaveText("Checkout: Your Information");
+    await checkoutPage.allFieldsBlank();
+    await expect(checkoutPage.errorMessage).toHaveText("Error: First Name is required");
   });
 
   test("Clicar em cancelar sem preencher nada", async ({ page }) => {
@@ -31,39 +28,27 @@ test.describe("Testes da Pagina de Checkout", () => {
 
   test("Finalizar pedido com sucesso", async () => {
     //Preenche os campos e clica em continue
-    const fillAll = await checkoutPage.fillAllFields();
-    await expect(fillAll).toHaveText("Checkout: Overview");
-    //Valida o payment information
-    const payment = await checkoutPage.payment();
-    await expect(payment).toHaveText("Payment Information:");
-    //Valida que o botão cancel esta visivel
-    const cancelBtn = await checkoutPage.cancelbtn();
-    await expect(cancelBtn).toBeVisible();
-    //Valida que o botão finish esta visivel
-    const finishBtn = await checkoutPage.finishbtn();
-    await expect(finishBtn).toBeVisible();
-    //Clica em finish
-    const finish = await checkoutPage.finishOrder();
-    await expect(finish).toHaveText("Checkout: Complete!");
-    //Valida a mensagem
-    const thanks = await checkoutPage.thanksTitle();
-    await expect(thanks).toHaveText("Thank you for your order!");
-    //valida que o botão backhome esta visivel
-    const backbtn = await checkoutPage.backhomeBtn();
-    await expect(backbtn).toBeVisible();
+    await checkoutPage.fillAllFields();
+    await expect(checkoutPage.overviewTitle).toHaveText("Checkout: Overview");
+    await expect(checkoutPage.paymentInformation).toHaveText("Payment Information:");
+    await expect(checkoutPage.cancelBtn).toBeVisible();
+    await expect(checkoutPage.finishBtn).toBeVisible();
+    await checkoutPage.finishOrder();
+    await expect(checkoutPage.orderComplete).toHaveText("Checkout: Complete!");
+    await expect(checkoutPage.thanksMessage).toHaveText("Thank you for your order!");
+    await expect(checkoutPage.backHome).toBeVisible();
   });
 
-  test("Clicar em cancelar na pagina de Checkout Overview", async ({
-    page,
-  }) => {
+  test("Clicar em cancelar na pagina de Checkout Overview", async ({ page }) => {
     await checkoutPage.fillAllFields();
     await checkoutPage.clickCancel();
     await expect(page).toHaveURL(/\/inventory.html/);
-    const contItems = await cartPage.countBadge();
-    await expect(contItems).toHaveText("3");
+    await expect(cartPage.iconBadge).toHaveText("3");
   });
 
   test("Finalizar compras e clicar em Back to Home", async ({ page }) => {
+    await checkoutPage.fillAllFields();
+    await checkoutPage.finishOrder();
     await checkoutPage.clickBackHome();
     await expect(page).toHaveURL(/\/inventory.html/);
   });

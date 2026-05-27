@@ -14,29 +14,20 @@ test.beforeEach(async ({ page }) => {
 
 test.describe("Testes Pagina de Produtos", () => {
   test("Primeiro Produto", async () => {
-    //valida o titulo da pagina
-    const tituloPagina = await productPage.pageTitle();
-    await expect(tituloPagina).toHaveText("Swag Labs");
-
-    //valida o nome do primeiro produto
-    const primeiroProduto = await productPage.firstProduct();
-    await expect(primeiroProduto).toHaveText("Sauce Labs Backpack");
-
-    //valida o preco do primeiro produto
-    const primeirPreco = await productPage.firstPrice();
-    await expect(primeirPreco).toHaveText("$29.99");
+    await expect(productPage.appLogo).toHaveText("Swag Labs");
+    await expect(productPage.productName).toHaveText("Sauce Labs Backpack");
+    await expect(productPage.productPrice).toHaveText("$29.99");
   });
 
   test("Filtrar por preço (Maior para o Menor)", async () => {
     await productPage.filterProducts();
-    const filteredProduct = await productPage.firstProduct();
-    await expect(filteredProduct).toHaveText("Sauce Labs Fleece Jacket");
-    const filteredPrice = await productPage.firstPrice();
-    await expect(filteredPrice).toHaveText("$49.99");
+    await expect(productPage.productName).toHaveText(
+      "Sauce Labs Fleece Jacket",
+    );
+    await expect(productPage.productPrice).toHaveText("$49.99");
   });
 
   test("Abrir menu lateral", async () => {
-    const sideMenu = await productPage.openSideMenu();
-    await expect(sideMenu).toHaveText("All Items");
+    await expect(productPage.firstMenuItem).toHaveText("All Items");
   });
 });

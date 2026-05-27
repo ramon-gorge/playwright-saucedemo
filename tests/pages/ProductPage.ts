@@ -11,12 +11,8 @@ export class ProductPage {
 
   //Inicialização dos seletores
   constructor(private page: Page) {
-    this.productName = page
-      .locator('[data-test="inventory-item-name"]')
-      .first();
-    this.productPrice = page
-      .locator('[data-test="inventory-item-price"]')
-      .first();
+    this.productName = page.locator('[data-test="inventory-item-name"]').first();
+    this.productPrice = page.locator('[data-test="inventory-item-price"]').first();
     this.appLogo = page.locator(".app_logo");
     this.filterButton = page.locator('[data-test="product-sort-container"]');
     this.sideMenu = page.locator("#react-burger-menu-btn");
@@ -24,25 +20,12 @@ export class ProductPage {
     this.firstMenuItem = page.locator(".bm-item").first();
   }
 
-  async pageTitle() {
-    return this.appLogo;
-  }
-
-  async firstProduct() {
-    return this.productName;
-  }
-
-  async firstPrice() {
-    return this.productPrice;
-  }
-
   async filterProducts() {
-    this.filterButton.selectOption("hilo");
+    await this.filterButton.selectOption("hilo");
   }
 
   async openSideMenu() {
-    this.sideMenu.click({ force: true });
+    await this.sideMenu.click({ force: true });
     await this.firstMenuItem.waitFor({ state: "visible" });
-    return this.firstMenuItem;
   }
 }

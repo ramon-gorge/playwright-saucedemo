@@ -33,12 +33,8 @@ export class CheckoutPage {
   }
   //funções
   //assertions
-  async pageTitle() {
-    return this.overviewTitle;
-  }
   async allFieldsBlank() {
     await this.continueBtn.click();
-    return this.errorMessage;
   }
   async cancelOne() {
     await this.cancelBtn.click();
@@ -49,40 +45,17 @@ export class CheckoutPage {
     await this.lastNome.fill(faker.person.lastName());
     await this.postalCode.fill(faker.string.numeric(6));
     await this.continueBtn.click();
-    return this.overviewTitle;
   }
-  async qty() {
-    return this.cartQty;
-  }
-  async payment() {
-    return this.paymentInformation;
-  }
-  async cancelbtn() {
-    return this.cancelBtn;
-  }
-  async finishbtn() {
-    return this.finishBtn;
-  }
+
   async finishOrder() {
     await this.finishBtn.click();
-    return this.orderComplete;
   }
-  async thanksTitle() {
-    return this.thanksMessage;
-  }
-  async backhomeBtn() {
-    return this.backHome;
-  }
+
   //clicar nos botoes cancelar e voltar
   async clickCancel() {
     await this.cancelBtn.click();
   }
   async clickBackHome() {
-    await this.firstNome.fill(faker.person.firstName());
-    await this.lastNome.fill(faker.person.lastName());
-    await this.postalCode.fill(faker.string.numeric(6));
-    await this.continueBtn.click();
-    await this.finishBtn.click();
     await this.backHome.click();
   }
 }
